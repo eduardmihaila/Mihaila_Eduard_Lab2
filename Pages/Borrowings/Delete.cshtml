@@ -1,0 +1,9 @@
+@page "{id:int}"
+@model Mihaila_Eduard_Lab2.Pages.Borrowings.DeleteModel
+@{ ViewData["Title"] = "Șterge împrumutul"; }
+<h1>Șterge împrumutul</h1>
+<partial name="_BorrowingFacts" model="Model.Loan" />
+<form method="post">
+    <button type="submit">Confirmă ștergerea</button>
+    <a class="secondary" asp-page="./Index">Anulează</a>
+</form>

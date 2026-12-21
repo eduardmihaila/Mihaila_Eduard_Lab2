@@ -10,9 +10,17 @@ public sealed class LibraryContext(DbContextOptions<LibraryContext> options) : D
     public DbSet<Publisher> Publishers => Set<Publisher>();
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<BookCategory> BookCategories => Set<BookCategory>();
+    public DbSet<Member> Members => Set<Member>();
+    public DbSet<Borrowing> Borrowings => Set<Borrowing>();
 
     protected override void OnModelCreating(ModelBuilder model)
     {
+        model.Entity<Member>().Property(member => member.Email).UseCollation("NOCASE");
+        model.Entity<Member>().HasIndex(member => member.Email).IsUnique();
+        model.Entity<Borrowing>().HasOne(loan => loan.Member).WithMany(member => member.Borrowings)
+            .OnDelete(DeleteBehavior.Restrict);
+        model.Entity<Borrowing>().HasOne(loan => loan.Book).WithMany(book => book.Borrowings)
+            .OnDelete(DeleteBehavior.Restrict);
         model.Entity<BookCategory>().HasIndex(link => new { link.BookID, link.CategoryID }).IsUnique();
         model.Entity<Author>().HasData(
             new Author { ID = 1, FirstName = "Mara", LastName = "Ionescu" },
@@ -30,6 +38,12 @@ public sealed class LibraryContext(DbContextOptions<LibraryContext> options) : D
                 Price = 49m, PublishingDate = new DateTime(2025, 6, 1) },
             new Book { ID = 2, Title = "Baze de date aplicate", AuthorID = 2, PublisherID = 2,
                 Price = 55m, PublishingDate = new DateTime(2025, 9, 10) });
+        model.Entity<Member>().Property(member => member.Email).UseCollation("NOCASE");
+        model.Entity<Member>().HasIndex(member => member.Email).IsUnique();
+        model.Entity<Borrowing>().HasOne(loan => loan.Member).WithMany(member => member.Borrowings)
+            .OnDelete(DeleteBehavior.Restrict);
+        model.Entity<Borrowing>().HasOne(loan => loan.Book).WithMany(book => book.Borrowings)
+            .OnDelete(DeleteBehavior.Restrict);
         model.Entity<BookCategory>().HasData(
             new BookCategory { ID = 1, BookID = 1, CategoryID = 1 },
             new BookCategory { ID = 2, BookID = 1, CategoryID = 3 },

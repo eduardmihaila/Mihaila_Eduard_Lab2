@@ -1,0 +1,24 @@
+@page
+@model Mihaila_Eduard_Lab2.Pages.Borrowings.IndexModel
+@{ ViewData["Title"] = "Împrumuturi"; }
+<h1>Împrumuturi</h1>
+<p><a class="button" asp-page="./Create">Adaugă împrumut</a></p>
+@if (Model.Borrowings.Count == 0) { <p>Nu sunt împrumuturi înregistrate.</p> }
+else
+{
+    <table>
+        <thead><tr><th>Membru</th><th>Carte și autor</th><th>Data returnării</th><th>Acțiuni</th></tr></thead>
+        <tbody>
+        @foreach (var loan in Model.Borrowings)
+        {
+            <tr>
+                <td>@loan.Member.FullName</td><td>@BorrowingQueries.BookLabel(loan.Book)</td>
+                <td>@loan.ReturnDate.ToString("yyyy-MM-dd")</td>
+                <td><a asp-page="./Edit" asp-route-id="@loan.ID">Editează</a> ·
+                    <a asp-page="./Details" asp-route-id="@loan.ID">Detalii</a> ·
+                    <a asp-page="./Delete" asp-route-id="@loan.ID">Șterge</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

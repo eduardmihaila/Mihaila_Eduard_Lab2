@@ -1,0 +1,13 @@
+@page "{id:int}"
+@model Mihaila_Eduard_Lab2.Pages.Members.EditModel
+@{ ViewData["Title"] = "Editează membrul"; }
+<h1>Editează membrul</h1>
+<p>E-mailul contului: @Model.Email</p>
+<form method="post">
+    <div asp-validation-summary="All" class="error"></div>
+    <p><label asp-for="Input.FirstName">Prenume</label><input asp-for="Input.FirstName" /></p>
+    <p><label asp-for="Input.LastName">Nume</label><input asp-for="Input.LastName" /></p>
+    <p><label asp-for="Input.Address">Adresă</label><input asp-for="Input.Address" /></p>
+    <p><label asp-for="Input.Phone">Telefon</label><input asp-for="Input.Phone" /></p>
+    <button type="submit">Salvează</button><a class="secondary" asp-page="./Index">Înapoi la membri</a>
+</form>

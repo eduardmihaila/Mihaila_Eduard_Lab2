@@ -1,0 +1,6 @@
+@page "{id:int}"
+@model Mihaila_Eduard_Lab2.Pages.Borrowings.DetailsModel
+@{ ViewData["Title"] = "Detalii împrumut"; }
+<h1>Detalii împrumut</h1>
+<partial name="_BorrowingFacts" model="Model.Loan" />
+<p><a asp-page="./Edit" asp-route-id="@Model.Loan.ID">Editează</a> · <a asp-page="./Index">Înapoi la împrumuturi</a></p>

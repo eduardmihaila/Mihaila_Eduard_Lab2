@@ -1,0 +1,15 @@
+@page
+@model Mihaila_Eduard_Lab2.Pages.Members.IndexModel
+@{ ViewData["Title"] = "Membri"; }
+<h1>Membri</h1>
+<table>
+    <thead><tr><th>Membru</th><th>E-mail</th><th>Telefon</th><th>Acțiuni</th></tr></thead>
+    <tbody>
+    @foreach (var member in Model.Members)
+    {
+        <tr><td>@member.FullName</td><td>@member.Email</td><td>@member.Phone</td>
+            <td><a asp-page="./Details" asp-route-id="@member.ID">Detalii</a> ·
+                <a asp-page="./Edit" asp-route-id="@member.ID">Editează</a></td></tr>
+    }
+    </tbody>
+</table>

@@ -146,6 +146,30 @@ namespace Mihaila_Eduard_Lab2.Data.Migrations.Catalog
                         });
                 });
 
+            modelBuilder.Entity("Mihaila_Eduard_Lab2.Models.Borrowing", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("BookID")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("MemberID")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("ReturnDate")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("BookID");
+
+                    b.HasIndex("MemberID");
+
+                    b.ToTable("Borrowings");
+                });
+
             modelBuilder.Entity("Mihaila_Eduard_Lab2.Models.Category", b =>
                 {
                     b.Property<int>("ID")
@@ -177,6 +201,42 @@ namespace Mihaila_Eduard_Lab2.Data.Migrations.Catalog
                             ID = 3,
                             CategoryName = "Proiectare web"
                         });
+                });
+
+            modelBuilder.Entity("Mihaila_Eduard_Lab2.Models.Member", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Address")
+                        .HasMaxLength(180)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("TEXT")
+                        .UseCollation("NOCASE");
+
+                    b.Property<string>("FirstName")
+                        .HasMaxLength(80)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("LastName")
+                        .HasMaxLength(80)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Phone")
+                        .HasMaxLength(30)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.ToTable("Members");
                 });
 
             modelBuilder.Entity("Mihaila_Eduard_Lab2.Models.Publisher", b =>
@@ -246,6 +306,25 @@ namespace Mihaila_Eduard_Lab2.Data.Migrations.Catalog
                     b.Navigation("Category");
                 });
 
+            modelBuilder.Entity("Mihaila_Eduard_Lab2.Models.Borrowing", b =>
+                {
+                    b.HasOne("Mihaila_Eduard_Lab2.Models.Book", "Book")
+                        .WithMany("Borrowings")
+                        .HasForeignKey("BookID")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Mihaila_Eduard_Lab2.Models.Member", "Member")
+                        .WithMany("Borrowings")
+                        .HasForeignKey("MemberID")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Book");
+
+                    b.Navigation("Member");
+                });
+
             modelBuilder.Entity("Mihaila_Eduard_Lab2.Models.Author", b =>
                 {
                     b.Navigation("Books");
@@ -254,11 +333,18 @@ namespace Mihaila_Eduard_Lab2.Data.Migrations.Catalog
             modelBuilder.Entity("Mihaila_Eduard_Lab2.Models.Book", b =>
                 {
                     b.Navigation("BookCategories");
+
+                    b.Navigation("Borrowings");
                 });
 
             modelBuilder.Entity("Mihaila_Eduard_Lab2.Models.Category", b =>
                 {
                     b.Navigation("BookCategories");
+                });
+
+            modelBuilder.Entity("Mihaila_Eduard_Lab2.Models.Member", b =>
+                {
+                    b.Navigation("Borrowings");
                 });
 
             modelBuilder.Entity("Mihaila_Eduard_Lab2.Models.Publisher", b =>

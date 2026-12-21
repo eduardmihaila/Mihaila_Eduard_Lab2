@@ -1,0 +1,10 @@
+@page "{id:int}"
+@model Mihaila_Eduard_Lab2.Pages.Members.DetailsModel
+@{ ViewData["Title"] = "Detalii membru"; }
+<h1>@Model.Member.FullName</h1>
+<dl>
+    <dt>E-mail</dt><dd>@Model.Member.Email</dd>
+    <dt>Telefon</dt><dd>@Model.Member.Phone</dd>
+    <dt>Adresă</dt><dd>@Model.Member.Address</dd>
+</dl>
+<p><a asp-page="./Edit" asp-route-id="@Model.Member.ID">Editează</a> · <a asp-page="./Index">Înapoi la membri</a></p>

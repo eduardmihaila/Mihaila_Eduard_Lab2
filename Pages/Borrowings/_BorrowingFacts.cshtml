@@ -1,0 +1,6 @@
+@model Mihaila_Eduard_Lab2.Models.Borrowing
+<dl>
+    <dt>Membru</dt><dd>@Model.Member.FullName</dd>
+    <dt>Carte și autor</dt><dd>@BorrowingQueries.BookLabel(Model.Book)</dd>
+    <dt>Data returnării</dt><dd>@Model.ReturnDate.ToString("yyyy-MM-dd")</dd>
+</dl>

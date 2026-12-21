@@ -1,0 +1,14 @@
+@model Mihaila_Eduard_Lab2.Pages.Borrowings.BorrowingEditor
+<form method="post">
+    <div asp-validation-summary="All" class="error"></div>
+    <p>
+        <label asp-for="Input.MemberID">Membru</label>
+        <select asp-for="Input.MemberID" asp-items="Model.Members"><option value="">Alege membrul</option></select>
+    </p>
+    <p>
+        <label asp-for="Input.BookID">Carte și autor</label>
+        <select asp-for="Input.BookID" asp-items="Model.Books"><option value="">Alege cartea</option></select>
+    </p>
+    <p><label asp-for="Input.ReturnDate">Data returnării</label><input asp-for="Input.ReturnDate" /></p>
+    <button type="submit">Salvează</button><a class="secondary" asp-page="./Index">Înapoi la împrumuturi</a>
+</form>
