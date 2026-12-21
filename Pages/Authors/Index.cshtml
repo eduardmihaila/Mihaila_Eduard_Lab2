@@ -1,0 +1,16 @@
+@page
+@model Mihaila_Eduard_Lab2.Pages.Authors.IndexModel
+@{ ViewData["Title"] = "Autori"; }
+<h1>Autori</h1>
+<ul>
+@foreach (var item in Model.Items)
+{
+    <li>@item.FullName</li>
+}
+</ul>
+<form method="post">
+    <div asp-validation-summary="All" class="error"></div>
+    <p><label asp-for="LastName">Nume</label><input asp-for="LastName" /></p>
+    <p><label asp-for="FirstName">Prenume</label><input asp-for="FirstName" /></p>
+    <button type="submit">Adaugă</button>
+</form>

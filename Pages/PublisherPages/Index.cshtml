@@ -1,0 +1,26 @@
+@page
+@model Mihaila_Eduard_Lab2.Pages.PublisherPages.IndexModel
+@{ ViewData["Title"] = "Edituri"; }
+<h1>Edituri</h1>
+<ul>
+@foreach (var item in Model.Items)
+{
+    <li><a asp-route-id="@item.ID">@item.Name</a></li>
+}
+</ul>
+@if (Model.Selected is not null)
+{
+    <h2>Cărți · @Model.Selected.Name</h2>
+    @if (Model.RelatedBooks.Count == 0) { <p>Nu există cărți.</p> }
+    <ul>
+    @foreach (var book in Model.RelatedBooks)
+    {
+        <li><a asp-page="/Books/Details" asp-route-id="@book.ID">@book.Title</a> · @(book.Author?.FullName ?? "Autor nespecificat")</li>
+    }
+    </ul>
+}
+<form method="post">
+    <div asp-validation-summary="All" class="error"></div>
+    <p><label asp-for="Name">Denumire</label><input asp-for="Name" /></p>
+    <button type="submit">Adaugă</button>
+</form>

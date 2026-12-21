@@ -1,0 +1,24 @@
+@page
+@model Mihaila_Eduard_Lab2.Pages.Books.IndexModel
+@{ ViewData["Title"] = "Cărți"; }
+<h1>Cărți</h1>
+<form method="get">
+    <label asp-for="AuthorID">Filtrează după autor</label>
+    <select asp-for="AuthorID" asp-items="Model.Authors"><option value="">Toți autorii</option></select>
+    <label asp-for="Search">Caută după titlu sau autor</label>
+    <input asp-for="Search" />
+    <input asp-for="Sort" type="hidden" />
+    <button type="submit">Filtrează</button>
+</form>
+<p><a class="button" asp-page="./Edit">Adaugă o carte</a></p>
+<table>
+    <thead><tr><th><a asp-route-Sort="@Model.TitleSort" asp-route-Search="@Model.Search" asp-route-AuthorID="@Model.AuthorID">Titlu</a></th>
+<th><a asp-route-Sort="@Model.AuthorSort" asp-route-Search="@Model.Search" asp-route-AuthorID="@Model.AuthorID">Autor</a></th><th>Editură</th><th>Acțiuni</th></tr></thead>
+    <tbody>
+    @foreach (var book in Model.Books)
+    {
+        <tr><td>@book.Title</td><td>@book.Author?.FullName</td><td>@book.Publisher?.Name</td>
+            <td><a asp-page="./Details" asp-route-id="@book.ID">Detalii</a> · <a asp-page="./Edit" asp-route-id="@book.ID">Editează</a></td></tr>
+    }
+    </tbody>
+</table>

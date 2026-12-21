@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · Biblioteca</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header>
+    <nav aria-label="Navigare principală">
+        <a class="brand" asp-area="" asp-page="/Index">Biblioteca</a>
+        <a asp-area="" asp-page="/Books/Index">Cărți</a>
+        <a asp-area="" asp-page="/Authors/Index">Autori</a>
+        <a asp-area="" asp-page="/PublisherPages/Index">Edituri</a>
+        <a asp-area="" asp-page="/Categories/Index">Categorii</a>
+    </nav>
+</header>
+<main>
+    @RenderBody()
+</main>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
