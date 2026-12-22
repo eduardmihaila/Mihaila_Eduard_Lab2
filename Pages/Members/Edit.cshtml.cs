@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Mihaila_Eduard_Lab2.Data;
+using Mihaila_Eduard_Lab2.Models;
 
 namespace Mihaila_Eduard_Lab2.Pages.Members;
 
@@ -14,10 +15,10 @@ public sealed class EditModel(LibraryContext db) : PageModel
 
     public sealed class Contact
     {
-        [StringLength(80)] public string? FirstName { get; set; }
-        [StringLength(80)] public string? LastName { get; set; }
-        [StringLength(180)] public string? Address { get; set; }
-        [Phone, StringLength(30)] public string? Phone { get; set; }
+        [StringLength(30, MinimumLength = 3), RegularExpression(Member.NamePattern, ErrorMessage = Member.NameError)] public string? FirstName { get; set; }
+        [StringLength(30, MinimumLength = 3), RegularExpression(Member.NamePattern, ErrorMessage = Member.NameError)] public string? LastName { get; set; }
+        [StringLength(70)] public string? Address { get; set; }
+        [StringLength(30), RegularExpression(Member.PhonePattern, ErrorMessage = Member.PhoneError)] public string? Phone { get; set; }
     }
 
     public async Task<IActionResult> OnGetAsync(int id)

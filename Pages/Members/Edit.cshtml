@@ -2,7 +2,7 @@
 @model Mihaila_Eduard_Lab2.Pages.Members.EditModel
 @{ ViewData["Title"] = "Editează membrul"; }
 <h1>Editează membrul</h1>
-<p>E-mailul contului: @Model.Email</p>
+<p><label for="member-email">E-mailul contului</label><input id="member-email" type="email" value="@Model.Email" readonly /></p>
 <form method="post">
     <div asp-validation-summary="All" class="error"></div>
     <p><label asp-for="Input.FirstName">Prenume</label><input asp-for="Input.FirstName" /></p>

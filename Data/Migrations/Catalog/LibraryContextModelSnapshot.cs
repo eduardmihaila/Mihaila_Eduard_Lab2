@@ -210,7 +210,7 @@ namespace Mihaila_Eduard_Lab2.Data.Migrations.Catalog
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Address")
-                        .HasMaxLength(180)
+                        .HasMaxLength(70)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Email")
@@ -220,11 +220,11 @@ namespace Mihaila_Eduard_Lab2.Data.Migrations.Catalog
                         .UseCollation("NOCASE");
 
                     b.Property<string>("FirstName")
-                        .HasMaxLength(80)
+                        .HasMaxLength(30)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("LastName")
-                        .HasMaxLength(80)
+                        .HasMaxLength(30)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Phone")

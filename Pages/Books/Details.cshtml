@@ -9,4 +9,11 @@
     <dt>Preț</dt><dd>@Model.Book.Price.ToString("0.00")</dd>
     <dt>Categorii</dt><dd>@string.Join(", ", Model.Book.BookCategories.Select(x => x.Category.CategoryName))</dd>
 </dl>
-<p><a asp-page="./Edit" asp-route-id="@Model.Book.ID">Editează</a> · <a asp-page="./Index">Înapoi la cărți</a></p>
+<p>
+    <a asp-page="./Index">Înapoi la cărți</a>
+    @if (User.IsInRole(LibraryRoles.Admin))
+    {
+        <a class="secondary" asp-page="./Edit" asp-route-id="@Model.Book.ID">Editează</a>
+        <a class="secondary" asp-page="./Delete" asp-route-id="@Model.Book.ID">Șterge</a>
+    }
+</p>

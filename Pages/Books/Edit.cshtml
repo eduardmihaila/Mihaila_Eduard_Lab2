@@ -1,23 +1,5 @@
 @page "{id:int?}"
 @model Mihaila_Eduard_Lab2.Pages.Books.EditModel
-@{ ViewData["Title"] = Model.BookID.HasValue ? "Editează cartea" : "Adaugă o carte"; }
-<h1>@ViewData["Title"]</h1>
-<form method="post">
-    <div asp-validation-summary="All" class="error"></div>
-    <p class="field"><label asp-for="Input.Title">Titlu</label><input asp-for="Input.Title" /></p>
-    <p class="field"><label asp-for="Input.Price">Preț</label><input asp-for="Input.Price" /></p>
-    <p class="field"><label asp-for="Input.PublishingDate">Data publicării</label><input asp-for="Input.PublishingDate" /></p>
-    <p class="field"><label asp-for="Input.AuthorID">Autor</label>
-        <select asp-for="Input.AuthorID" asp-items="Model.Authors"><option value="">Fără autor</option></select></p>
-    <p class="field"><label asp-for="Input.PublisherID">Editură</label>
-        <select asp-for="Input.PublisherID" asp-items="Model.Publishers"><option value="">Fără editură</option></select></p>
-    <fieldset>
-        <legend>Categorii</legend>
-        @foreach (var category in Model.Categories)
-        {
-            <label><input type="checkbox" name="Input.CategoryIDs" value="@category.ID"
-                checked="@Model.Input.CategoryIDs.Contains(category.ID)" /> @category.CategoryName</label>
-        }
-    </fieldset>
-    <p><button type="submit">Salvează</button><a class="secondary" asp-page="./Index">Înapoi la cărți</a></p>
-</form>
+@{ ViewData["Title"] = "Editează cartea"; }
+<h1>Editează cartea</h1>
+<partial name="_BookForm" model="Model" />

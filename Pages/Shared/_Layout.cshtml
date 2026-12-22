@@ -12,9 +12,12 @@
         <a class="brand" asp-area="" asp-page="/Index">Biblioteca</a>
         <a asp-area="" asp-page="/Books/Index">Cărți</a>
         <a asp-area="" asp-page="/Authors/Index">Autori</a>
-        <a asp-area="" asp-page="/PublisherPages/Index">Edituri</a>
-        <a asp-area="" asp-page="/Categories/Index">Categorii</a>
-        <a asp-area="" asp-page="/Members/Index">Membri</a>
+        @if (User.IsInRole(LibraryRoles.Admin))
+        {
+            <a asp-area="" asp-page="/PublisherPages/Index">Edituri</a>
+            <a asp-area="" asp-page="/Categories/Index">Categorii</a>
+            <a asp-area="" asp-page="/Members/Index">Membri</a>
+        }
         <a asp-area="" asp-page="/Borrowings/Index">Împrumuturi</a>
         <partial name="_LoginPartial" />
     </nav>

@@ -10,7 +10,10 @@
     <input asp-for="Sort" type="hidden" />
     <button type="submit">Filtrează</button>
 </form>
-<p><a class="button" asp-page="./Edit">Adaugă o carte</a></p>
+@if (User.IsInRole(LibraryRoles.Admin))
+{
+    <p><a class="button" asp-page="./Create">Adaugă o carte</a></p>
+}
 <table>
     <thead><tr><th><a asp-route-Sort="@Model.TitleSort" asp-route-Search="@Model.Search" asp-route-AuthorID="@Model.AuthorID">Titlu</a></th>
 <th><a asp-route-Sort="@Model.AuthorSort" asp-route-Search="@Model.Search" asp-route-AuthorID="@Model.AuthorID">Autor</a></th><th>Editură</th><th>Acțiuni</th></tr></thead>
@@ -18,7 +21,14 @@
     @foreach (var book in Model.Books)
     {
         <tr><td>@book.Title</td><td>@book.Author?.FullName</td><td>@book.Publisher?.Name</td>
-            <td><a asp-page="./Details" asp-route-id="@book.ID">Detalii</a> · <a asp-page="./Edit" asp-route-id="@book.ID">Editează</a></td></tr>
+            <td>
+                <a asp-page="./Details" asp-route-id="@book.ID">Detalii</a>
+                @if (User.IsInRole(LibraryRoles.Admin))
+                {
+                    <a class="secondary" asp-page="./Edit" asp-route-id="@book.ID">Editează</a>
+                    <a class="secondary" asp-page="./Delete" asp-route-id="@book.ID">Șterge</a>
+                }
+            </td></tr>
     }
     </tbody>
 </table>

@@ -1,32 +1,38 @@
-# Biblioteca — Laboratorul 5
+# Biblioteca — Laboratorul 6
 
 Eduard Mihaila · Medii de programare și dezvoltare
 
-Aplicația folosește ASP.NET Core Razor Pages, EF Core și Identity. Ramura `Laborator5` pornește dintr-o bază Lab 4 reconstruită după fișele laboratoarelor 2–4. Baza include relațiile din catalog, căutarea și sortarea cărților, listele pe editură și listele pe categorie.
+Ramura `Laborator6` continuă aplicația ASP.NET Core Razor Pages din `Laborator5`.
 
 ## Rulare
 
-Necesită .NET SDK 10. Din directorul proiectului:
+Necesită .NET SDK 10. Din acest director:
 
 ```text
 dotnet restore
 dotnet run --launch-profile http
 ```
 
-Deschide adresa locală afișată în terminal. Aplicația aplică automat migrațiile de catalog și Identity într-un fișier SQLite și înscrie cărți demonstrative. Profilul `http` pornește aplicația în modul **Development**.
+Deschide adresa locală afișată în terminal. Aplicația aplică migrațiile EF Core și creează rolurile `User` și `Admin` dacă lipsesc. Catalogul de cărți poate fi consultat fără cont.
 
-Contul este creat prin **Cont nou**. Folosește o adresă fictivă, o parolă validă și apoi deschide mesajul HTML nou din folderul local `DevMail`. Linkul din mesaj confirmă contul. După autentificare, poți completa numele membrului și poți crea, edita, consulta sau șterge un împrumut. Mesajele de confirmare sunt salvate local pentru laborator.
+## Probă cu roluri
 
-Modul de înregistrare locală este activ doar în **Development**. Directorul `DevMail` și baza locală sunt excluse din Git și din arhiva de predare.
+Creează două conturi fictive din **Cont nou**. Pentru fiecare, deschide mesajul HTML nou din folderul local `DevMail` și confirmă adresa. Înregistrarea atribuie automat rolul `User`.
 
-## Migrații
-
-Migrațiile sunt deja incluse. Pentru a le aplica explicit:
+Acordă rolul `Admin` unuia dintre conturile confirmate din terminal, folosind e-mailul pe care l-ai ales:
 
 ```text
-dotnet tool restore
-dotnet ef database update --context LibraryContext
-dotnet ef database update --context LibraryIdentityContext
+dotnet run --launch-profile http -- grant-admin bibliotecar@example.test
 ```
 
-Cele două contexte folosesc același fișier SQLite și tabele separate de istoric. Poți configura conexiunea prin `ConnectionStrings__Library`.
+Comanda locală rulează numai în **Development** și se închide după acordarea rolului. Dacă ai fost deja autentificat cu acel cont, deconectează-te și autentifică-te din nou pentru a încărca rolul în sesiune.
+
+| Acces | Pagini |
+| --- | --- |
+| Vizitator | Lista de cărți și detaliile unei cărți |
+| User autentificat | Fluxul de împrumuturi din Laboratorul 5 |
+| Admin autentificat | Crearea, editarea și ștergerea cărților, plus secțiunile Membri, Edituri și Categorii |
+
+La cărți, titlul este obligatoriu și trebuie să aibă 3–150 de caractere. Prețul trebuie să fie între 0,01 și 500, cu cel mult două zecimale. La membri, e-mailul de cont este afișat doar pentru citire. Telefonul acceptă, de exemplu, `0722-123-123`, `0722.123.123` și `0722 123 123`.
+
+Baza SQLite și mesajele de test din `DevMail` rămân locale. Șirul de conectare poate fi configurat prin `ConnectionStrings__Library`. Rolurile se gestionează prin ASP.NET Core Identity.

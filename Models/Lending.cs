@@ -4,16 +4,21 @@ namespace Mihaila_Eduard_Lab2.Models;
 
 public sealed class Member
 {
+    public const string NamePattern = @"\A\p{Lu}\p{L}*(?:[ -]\p{L}+)*\z";
+    public const string NameError = "Numele trebuie să înceapă cu majusculă și să conțină doar litere, spații sau cratimă.";
+    public const string PhonePattern = @"\A(?:0[0-9]{3}|\(0[0-9]{3}\))[-. ]?[0-9]{3}[-. ]?[0-9]{3}\z";
+    public const string PhoneError = "Telefonul trebuie să înceapă cu 0. Exemple: 0722-123-123, 0722.123.123 sau 0722 123 123.";
+
     public int ID { get; set; }
-    [StringLength(80)]
+    [StringLength(30, MinimumLength = 3), RegularExpression(NamePattern, ErrorMessage = NameError)]
     public string? FirstName { get; set; }
-    [StringLength(80)]
+    [StringLength(30, MinimumLength = 3), RegularExpression(NamePattern, ErrorMessage = NameError)]
     public string? LastName { get; set; }
-    [StringLength(180)]
+    [StringLength(70)]
     public string? Address { get; set; }
     [Required, EmailAddress, StringLength(256)]
     public string Email { get; set; } = "";
-    [Phone, StringLength(30)]
+    [StringLength(30), RegularExpression(PhonePattern, ErrorMessage = PhoneError)]
     public string? Phone { get; set; }
     public string FullName
     {

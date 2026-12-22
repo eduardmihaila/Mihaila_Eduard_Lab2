@@ -9,6 +9,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using Mihaila_Eduard_Lab2.Data;
 using Mihaila_Eduard_Lab2.Models;
+using Mihaila_Eduard_Lab2.Security;
 
 namespace Mihaila_Eduard_Lab2.Areas.Identity.Pages.Account;
 
@@ -49,6 +50,14 @@ public sealed class RegisterModel(
         if (!created.Succeeded)
         {
             foreach (var error in created.Errors)
+                ModelState.AddModelError(string.Empty, error.Description);
+            return Page();
+        }
+
+        var role = await userManager.AddToRoleAsync(user, LibraryRoles.User);
+        if (!role.Succeeded)
+        {
+            foreach (var error in role.Errors)
                 ModelState.AddModelError(string.Empty, error.Description);
             return Page();
         }

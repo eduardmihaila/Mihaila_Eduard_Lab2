@@ -33,9 +33,9 @@ public sealed class Category
 public sealed class Book
 {
     public int ID { get; set; }
-    [Required, StringLength(150)]
+    [Required, StringLength(150, MinimumLength = 3)]
     public string Title { get; set; } = "";
-    [Column(TypeName = "decimal(6,2)")]
+    [Column(TypeName = "decimal(6,2)"), BookPrice]
     public decimal Price { get; set; }
     [DataType(DataType.Date)]
     public DateTime PublishingDate { get; set; }

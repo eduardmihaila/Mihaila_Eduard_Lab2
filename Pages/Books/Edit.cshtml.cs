@@ -1,93 +1,13 @@
-using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
 using Mihaila_Eduard_Lab2.Data;
-using Mihaila_Eduard_Lab2.Models;
+using Mihaila_Eduard_Lab2.Security;
 
 namespace Mihaila_Eduard_Lab2.Pages.Books;
 
-public sealed class EditModel(LibraryContext db) : PageModel
+[Authorize(Roles = LibraryRoles.Admin)]
+public sealed class EditModel(LibraryContext db) : BookEditor(db)
 {
-    public int? BookID { get; private set; }
-    [BindProperty]
-    public BookInput Input { get; set; } = new();
-    public SelectList Authors { get; private set; } = null!;
-    public SelectList Publishers { get; private set; } = null!;
-    public IReadOnlyList<Category> Categories { get; private set; } = [];
-
-    public sealed class BookInput
-    {
-        [Required, StringLength(150)]
-        public string Title { get; set; } = "";
-        [Range(0, 9999.99)]
-        public decimal Price { get; set; }
-        [DataType(DataType.Date)]
-        public DateTime PublishingDate { get; set; } = DateTime.Today;
-        public int? AuthorID { get; set; }
-        public int? PublisherID { get; set; }
-        public List<int> CategoryIDs { get; set; } = [];
-    }
-
-    public async Task<IActionResult> OnGetAsync(int? id)
-    {
-        BookID = id;
-        if (id is int key)
-        {
-            var book = await db.Books.AsNoTracking().Include(x => x.BookCategories)
-                .SingleOrDefaultAsync(x => x.ID == key);
-            if (book is null) return NotFound();
-            Input = new BookInput
-            {
-                Title = book.Title, Price = book.Price, PublishingDate = book.PublishingDate,
-                AuthorID = book.AuthorID, PublisherID = book.PublisherID,
-                CategoryIDs = book.BookCategories.Select(x => x.CategoryID).ToList()
-            };
-        }
-        await LoadOptionsAsync();
-        return Page();
-    }
-
-    public async Task<IActionResult> OnPostAsync(int? id)
-    {
-        BookID = id;
-        var book = id is int key
-            ? await db.Books.Include(x => x.BookCategories).SingleOrDefaultAsync(x => x.ID == key)
-            : new Book();
-        if (book is null) return NotFound();
-
-        await LoadOptionsAsync();
-        var selected = Input.CategoryIDs.ToHashSet();
-        if (selected.Except(Categories.Select(x => x.ID)).Any())
-            ModelState.AddModelError("Input.CategoryIDs", "Alege categorii existente.");
-        if (Input.AuthorID is int author && !await db.Authors.AnyAsync(x => x.ID == author))
-            ModelState.AddModelError("Input.AuthorID", "Alege un autor existent.");
-        if (Input.PublisherID is int publisher && !await db.Publishers.AnyAsync(x => x.ID == publisher))
-            ModelState.AddModelError("Input.PublisherID", "Alege o editură existentă.");
-        if (!ModelState.IsValid) return Page();
-
-        book.Title = Input.Title.Trim();
-        book.Price = Input.Price;
-        book.PublishingDate = Input.PublishingDate.Date;
-        book.AuthorID = Input.AuthorID;
-        book.PublisherID = Input.PublisherID;
-        foreach (var link in book.BookCategories.Where(x => !selected.Contains(x.CategoryID)).ToList())
-            book.BookCategories.Remove(link);
-        foreach (var categoryID in selected.Except(book.BookCategories.Select(x => x.CategoryID)))
-            book.BookCategories.Add(new BookCategory { CategoryID = categoryID });
-        if (id is null) db.Books.Add(book);
-
-        await db.SaveChangesAsync();
-        return RedirectToPage("./Details", new { id = book.ID });
-    }
-
-    private async Task LoadOptionsAsync()
-    {
-        Authors = new SelectList(await db.Authors.AsNoTracking().OrderBy(x => x.LastName)
-            .ThenBy(x => x.FirstName).ToListAsync(), "ID", "FullName");
-        Publishers = new SelectList(await db.Publishers.AsNoTracking().OrderBy(x => x.Name)
-            .ToListAsync(), "ID", "Name");
-        Categories = await db.Categories.AsNoTracking().OrderBy(x => x.CategoryName).ToListAsync();
-    }
+    public Task<IActionResult> OnGetAsync(int? id) => id is null ? Task.FromResult<IActionResult>(RedirectToPage("./Create")) : LoadAsync(id);
+    public Task<IActionResult> OnPostAsync(int? id) => SaveAsync(id);
 }
